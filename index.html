@@ -893,14 +893,6 @@ function disconnectSync() {
   toast('已断开同步');
 }
 
-async function joinByCode() {
-  const code = document.getElementById('joinCodeInput')?.value;
-  if (!code || code.length < 4) { toast('请输入有效的同步代码'); return; }
-  toast('正在查找房间...');
-  // Since jsonblob doesn't support search, we need the blob ID
-  // For now, we'll show instructions
-  toast('请输入完整的同步链接（包含blob ID）');
-}
 
 function renderAntiQuit() {
   const pct = state.tasks.length ? Math.round(state.tasks.filter(t=>t.status==='done').length/state.tasks.length*100) : 0;
